@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="vi"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CARO//UDP — Hai người chơi</title>
+<link rel="stylesheet" href="/style.css">
+</head><body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand"><div class="brand-mark">X<span>O</span></div><div><p class="eyebrow">NETWORK PROGRAMMING · UDP SOCKET</p><h1>CARO<span class="slash">//</span>UDP</h1></div></div>
+    <div class="top-status"><span id="dot" class="dot"></span><div><strong id="connection-title">Chưa kết nối</strong><small id="connection-sub">Đang chờ khởi tạo</small></div></div>
+  </header>
+  <div class="mode-note"><strong id="mode-name">Kiểm tra cấu hình...</strong><span id="mode-detail">Mỗi người có một phiên chơi riêng.</span></div>
+  <main class="layout">
+    <aside class="sidebar">
+      <section class="panel"><div class="section-head"><span class="number">01</span><h2>Kết nối Server</h2></div>
+        <p class="hint" id="host-help">Nhập địa chỉ IP của máy chạy UDP Server.</p>
+        <div class="fields two"><label>IP UDP Server<input id="host" value="127.0.0.1" autocomplete="off" spellcheck="false"></label><label>Cổng UDP<input id="port" type="number" min="1" max="65535" value="41234"></label></div>
+        <div class="actions"><button id="connect" class="primary">Kiểm tra kết nối UDP</button><button id="disconnect" class="secondary" disabled>Ngắt</button></div>
+        <p id="network-detail" class="micro">Chưa mở Socket.</p>
+        <div class="ping-note">Phải thấy <strong>“Server đã trả PONG”</strong> thì mới tạo / vào phòng.</div>
+      </section>
+      <section class="panel"><div class="section-head"><span class="number">02</span><h2>Vào trận đấu</h2></div>
+        <div class="fields"><label>Tên người chơi<input id="username" maxlength="24" value="Phú" autocomplete="off"></label><label>Mã phòng (4–8 ký tự)<input id="room" maxlength="8" value="CARO45" autocomplete="off" spellcheck="false"></label></div>
+        <div class="actions"><button id="create" class="primary" disabled>Tạo phòng (X)</button><button id="join" class="secondary" disabled>Vào phòng (O)</button></div>
+        <p class="micro">Máy Phú tạo phòng, máy Phát nhấn <b>Vào phòng</b> với cùng mã.</p>
+      </section>
+      <section class="panel smaller"><div class="section-head"><span class="number">03</span><h2>Thao tác</h2></div><div class="actions"><button id="sync" class="secondary" disabled>Đồng bộ</button><button id="reset" class="secondary" disabled>Ván mới</button><button id="leave" class="ghost" disabled>Rời phòng</button></div>
+        <p class="micro">UDP có thể mất gói. Client tự gửi lại yêu cầu với cùng mã định danh để tránh đánh hai lần.</p>
+      </section>
+    </aside>
+    <div class="mainstage">
+      <section class="game-panel"><div class="stage-head"><div><p class="eyebrow">PHÒNG CHƠI</p><h2 id="room-title">Chưa vào phòng</h2></div><span class="you" id="your-mark">Bạn: —</span></div>
+        <div class="players"><div class="player"><span class="mark x">X</span><div><small>NGƯỜI CHƠI X</small><strong id="player-x">Đang chờ</strong></div></div><div class="versus">VS</div><div class="player"><span class="mark o">O</span><div><small>NGƯỜI CHƠI O</small><strong id="player-o">Đang chờ</strong></div></div></div>
+        <div id="game-status" class="game-status" role="status" aria-live="polite">Kết nối đến Server để bắt đầu.</div>
+        <div class="board" id="board" role="group" aria-label="Bàn cờ caro 3 nhân 3">
+          <button class="cell" data-cell="0" aria-label="Ô 1" disabled></button><button class="cell" data-cell="1" aria-label="Ô 2" disabled></button><button class="cell" data-cell="2" aria-label="Ô 3" disabled></button>
+          <button class="cell" data-cell="3" aria-label="Ô 4" disabled></button><button class="cell" data-cell="4" aria-label="Ô 5" disabled></button><button class="cell" data-cell="5" aria-label="Ô 6" disabled></button>
+          <button class="cell" data-cell="6" aria-label="Ô 7" disabled></button><button class="cell" data-cell="7" aria-label="Ô 8" disabled></button><button class="cell" data-cell="8" aria-label="Ô 9" disabled></button>
+        </div><p class="footer-note">3 ô liên tiếp để chiến thắng · Server xác thực mọi nước đi</p>
+      </section>
+      <section class="log-panel"><div class="log-head"><div><p class="eyebrow">REAL-TIME</p><h3>Nhật ký UDP</h3></div><button id="clear-log" class="text-btn">Xóa lịch sử</button></div><ul id="log" aria-live="polite"><li>Chương trình sẵn sàng. Hãy kiểm tra kết nối UDP.</li></ul></section>
+    </div>
+  </main><footer class="site-footer">Caro UDP 2.0 · Dự án Lập trình mạng · Phú & Phát · Node.js dgram</footer>
+</div>
+<script src="/app.js" defer></script>
+</body></html>

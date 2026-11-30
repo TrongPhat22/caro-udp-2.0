@@ -1,0 +1,38 @@
+
+> caro-udp-hai-may@2.0.0 test
+> node --test tests/*.test.js
+
+TAP version 13
+# Subtest: Duplicate UDP MOVE uses same requestId but does not move twice
+ok 1 - Duplicate UDP MOVE uses same requestId but does not move twice
+  ---
+  duration_ms: 12.788114
+  type: 'test'
+  ...
+# Subtest: LAN link mode: two independent browsers share a Mac host, different UDP sessions
+ok 2 - LAN link mode: two independent browsers share a Mac host, different UDP sessions
+  ---
+  duration_ms: 931.61454
+  type: 'test'
+  ...
+# Subtest: Direct UDP mode: two distinct Node clients play a whole game
+ok 3 - Direct UDP mode: two distinct Node clients play a whole game
+  ---
+  duration_ms: 888.493649
+  type: 'test'
+  ...
+# Subtest: Invalid room and no response are handled without false success
+ok 4 - Invalid room and no response are handled without false success
+  ---
+  duration_ms: 343.544369
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2237.986191

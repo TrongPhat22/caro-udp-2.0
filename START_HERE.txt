@@ -1,0 +1,41 @@
+CARO UDP 2.0 — PHÚ & PHÁT — ĐỌC FILE NÀY TRƯỚC
+================================================
+
+CÀI NODE.JS 20+ TRÊN MAC PHÚ (chạy `node -v`).
+
+CÁCH DỄ NHẤT (PHÁT CHỈ BẤM LINK — không cài code):
+1) Hai máy nối chung Wi-Fi/hotspot; phải được phép giao tiếp LAN.
+2) Máy Phú: mở folder chứa `package.json` → Terminal:
+       npm run host
+3) Phú mở trên Mac: http://127.0.0.1:3001
+4) Phú mở Terminal KHÁC gõ: ipconfig getifaddr en0
+5) Giả sử IP ra 192.168.43.12; gửi cho Phát LINK:
+       http://192.168.43.12:3001
+   (THAY IP BẰNG IP THẬT, KHÔNG GỬI 127.0.0.1)
+6) Hai trang tự kiểm tra UDP; thấy "Server đã trả PONG" mới chơi.
+7) Phú tạo CARO45, Phát vào CARO45 (KHÔNG cùng bấm Tạo).
+
+CÁCH UDP THẬT TRỰC TIẾP GIỮA MAC VÀ WINDOWS:
+  - Phú (Mac) Terminal 1: npm run server
+  - Phú (Mac) Terminal 2: npm run client
+  - Phát (Windows): chép project, cài Node.js, PowerShell:
+         npm run client
+  - Cả 2 mở http://127.0.0.1:3001 TRÊN MÁY MÌNH.
+  - Phú nhập IP Server 127.0.0.1.
+  - Phát nhập IP Server là IP Wi-Fi THẬT CỦA MAC PHÚ.
+  - Cổng UDP: 41234 trên cả hai.
+
+KHÔNG CHẠY npm run host CÙNG npm run server hoặc npm run client.
+KHÔNG CÓ `npm install` vì project không dùng thư viện ngoài.
+
+NẾU LỖI:
+- ERR_CONNECTION_REFUSED: xem đã chạy lệnh chưa và đúng link chưa.
+- EADDRINUSE: cổng đang có tiến trình chạy, đừng mở thêm bản thứ 2.
+- Không có PONG: xem Wi-Fi, IP, firewall; thử chung hotspot.
+- Nút bị mờ: đợi PONG hoặc đang ở phòng rồi.
+
+BÀI TEST: npm test
+TÀI LIỆU ĐẦY ĐỦ: README.md
+
+LƯU Ý: Cách bấm link chạy HTTP qua Wi-Fi và UDP ở phía Mac.
+Nếu thầy yêu cầu UDP thật giữa 2 máy, phải dùng CÁCH UDP TRỰC TIẾP.
